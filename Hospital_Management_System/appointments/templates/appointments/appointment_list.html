@@ -1,0 +1,1034 @@
+{% extends "base.html" %}
+{% load group_tags %}
+
+{% block title %}
+Appointments
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .payment-button {
+        background: #20c997;
+        color: white;
+    }
+
+    .payment-button:hover {
+        background: #159d78;
+        transform: translateY(-2px);
+    }
+
+    /* ================================
+       APPOINTMENT PAGE
+    ================================= */
+
+    .appointment-page {
+        max-width: 1250px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+
+    /* ================================
+       HEADER
+    ================================= */
+
+    .appointment-header {
+        background: linear-gradient(
+            135deg,
+            #6f42c1,
+            #4c2a85
+        );
+
+        color: white;
+
+        padding: 30px;
+
+        border-radius: 20px;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 30px;
+
+        box-shadow: 0 10px 30px rgba(111, 66, 193, 0.25);
+
+        animation: slideDown 0.6s ease;
+    }
+
+
+    .appointment-header h1 {
+        margin: 0;
+
+        font-size: 30px;
+    }
+
+
+    .appointment-header p {
+        margin: 8px 0 0;
+
+        opacity: 0.85;
+    }
+
+
+    .add-appointment {
+        background: white;
+
+        color: #6f42c1;
+
+        text-decoration: none;
+
+        padding: 12px 20px;
+
+        border-radius: 9px;
+
+        font-weight: bold;
+
+        transition: 0.3s;
+    }
+
+
+    .add-appointment:hover {
+        transform: translateY(-3px);
+
+        box-shadow: 0 7px 15px rgba(0,0,0,0.2);
+    }
+
+
+    /* ================================
+       SEARCH
+    ================================= */
+
+    .appointment-search {
+        background: white;
+
+        padding: 20px;
+
+        border-radius: 15px;
+
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+        margin-bottom: 35px;
+    }
+
+
+    .search-form {
+        display: flex;
+
+        gap: 12px;
+    }
+
+
+    .search-form input {
+        flex: 1;
+
+        padding: 13px 16px;
+
+        border: 1px solid #ddd;
+
+        border-radius: 8px;
+
+        font-size: 15px;
+
+        outline: none;
+
+        transition: 0.3s;
+    }
+
+
+    .search-form input:focus {
+        border-color: #6f42c1;
+
+        box-shadow: 0 0 0 3px rgba(111,66,193,0.1);
+    }
+
+
+    .search-form button {
+        border: none;
+
+        padding: 13px 25px;
+
+        border-radius: 8px;
+
+        background: #6f42c1;
+
+        color: white;
+
+        font-weight: bold;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+    }
+
+
+    .search-form button:hover {
+        background: #4c2a85;
+
+        transform: translateY(-2px);
+    }
+
+
+    /* ================================
+       APPOINTMENT GRID
+    ================================= */
+
+    .appointment-grid {
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 25px;
+    }
+
+
+    /* ================================
+       APPOINTMENT CARD
+    ================================= */
+
+    .appointment-card {
+        background: white;
+
+        border-radius: 18px;
+
+        overflow: hidden;
+
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+
+        transition: 0.35s;
+
+        animation: fadeUp 0.6s ease;
+    }
+
+
+    .appointment-card:hover {
+        transform: translateY(-8px);
+
+        box-shadow: 0 15px 35px rgba(0,0,0,0.14);
+    }
+
+
+    /* ================================
+       CARD TOP
+    ================================= */
+
+    .appointment-top {
+        background: #f5f1fb;
+
+        padding: 20px;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+    }
+
+
+    .appointment-number {
+        font-size: 13px;
+
+        color: #777;
+    }
+
+
+    .calendar-icon {
+        width: 50px;
+
+        height: 50px;
+
+        background: #6f42c1;
+
+        color: white;
+
+        border-radius: 12px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 25px;
+    }
+
+
+    /* ================================
+       CARD BODY
+    ================================= */
+
+    .appointment-body {
+        padding: 25px;
+    }
+
+
+    .appointment-body h2 {
+        margin: 0 0 5px;
+
+        font-size: 20px;
+
+        color: #222;
+    }
+
+
+    .doctor-name {
+        color: #6f42c1;
+
+        font-size: 14px;
+
+        margin-bottom: 20px;
+    }
+
+
+    /* ================================
+       DATE & TIME
+    ================================= */
+
+    .date-time {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 10px;
+
+        margin-bottom: 18px;
+    }
+
+
+    .date-box,
+    .time-box {
+        padding: 12px;
+
+        border-radius: 10px;
+
+        background: #f8f9fa;
+    }
+
+
+    .date-box small,
+    .time-box small {
+        display: block;
+
+        color: #888;
+
+        font-size: 11px;
+
+        margin-bottom: 5px;
+
+        text-transform: uppercase;
+    }
+
+
+    .date-box strong,
+    .time-box strong {
+        color: #333;
+
+        font-size: 14px;
+    }
+
+
+    /* ================================
+       REASON
+    ================================= */
+
+    .reason {
+        background: #fafafa;
+
+        padding: 12px;
+
+        border-radius: 9px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .reason small {
+        color: #888;
+
+        display: block;
+
+        margin-bottom: 5px;
+    }
+
+
+    .reason p {
+        margin: 0;
+
+        color: #555;
+
+        font-size: 14px;
+    }
+
+
+    /* ================================
+       STATUS
+    ================================= */
+
+    .status-row {
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        padding-top: 15px;
+
+        border-top: 1px solid #eee;
+    }
+
+
+    .status-label {
+        color: #777;
+
+        font-size: 13px;
+    }
+
+
+    .status {
+        padding: 6px 12px;
+
+        border-radius: 20px;
+
+        font-size: 12px;
+
+        font-weight: bold;
+    }
+
+
+    .status-scheduled {
+        background: #e7f1ff;
+
+        color: #0d6efd;
+    }
+
+
+    .status-completed {
+        background: #dff5e7;
+
+        color: #198754;
+    }
+
+
+    .status-cancelled {
+        background: #ffe5e8;
+
+        color: #dc3545;
+    }
+
+
+    /* ================================
+       ACTION BUTTONS
+    ================================= */
+
+    .appointment-actions {
+        display: flex;
+
+        gap: 8px;
+
+        margin-top: 18px;
+    }
+
+
+    .action-button {
+        flex: 1;
+
+        text-align: center;
+
+        text-decoration: none;
+
+        padding: 10px 8px;
+
+        border-radius: 7px;
+
+        font-size: 13px;
+
+        font-weight: bold;
+
+        transition: 0.3s;
+    }
+
+
+    .status-button {
+        background: #eee8f8;
+
+        color: #6f42c1;
+    }
+
+
+    .status-button:hover {
+        background: #6f42c1;
+
+        color: white;
+    }
+
+
+    .edit-button {
+        background: #e7f1ff;
+
+        color: #0d6efd;
+    }
+
+
+    .edit-button:hover {
+        background: #0d6efd;
+
+        color: white;
+    }
+
+
+    .delete-button {
+        background: #ffe5e8;
+
+        color: #dc3545;
+    }
+
+
+    .delete-button:hover {
+        background: #dc3545;
+
+        color: white;
+    }
+
+
+    /* ================================
+       EMPTY
+    ================================= */
+
+    .no-appointments {
+        grid-column: 1 / -1;
+
+        background: white;
+
+        text-align: center;
+
+        padding: 60px 30px;
+
+        border-radius: 18px;
+
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+
+        color: #777;
+    }
+
+
+    .no-appointments .icon {
+        font-size: 55px;
+
+        margin-bottom: 10px;
+    }
+
+
+    /* ================================
+       PAGINATION
+    ================================= */
+
+    .pagination {
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        gap: 8px;
+
+        margin: 40px 0 20px;
+    }
+
+
+    .pagination a,
+    .pagination span {
+        padding: 9px 14px;
+
+        border-radius: 7px;
+
+        border: 1px solid #ddd;
+
+        text-decoration: none;
+    }
+
+
+    .pagination a {
+        background: white;
+
+        color: #6f42c1;
+
+        transition: 0.3s;
+    }
+
+
+    .pagination a:hover {
+        background: #6f42c1;
+
+        color: white;
+
+        transform: translateY(-2px);
+    }
+
+
+    .pagination .current {
+        background: #6f42c1;
+
+        color: white;
+
+        border-color: #6f42c1;
+
+        font-weight: bold;
+    }
+
+
+    /* ================================
+       ANIMATIONS
+    ================================= */
+
+    @keyframes fadeUp {
+
+        from {
+            opacity: 0;
+
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+    }
+
+
+    @keyframes slideDown {
+
+        from {
+            opacity: 0;
+
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+    }
+
+
+    /* ================================
+       RESPONSIVE
+    ================================= */
+
+    @media (max-width: 950px) {
+
+        .appointment-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+    }
+
+
+    @media (max-width: 650px) {
+
+        .appointment-grid {
+            grid-template-columns: 1fr;
+        }
+
+
+        .appointment-header {
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            gap: 20px;
+        }
+
+
+        .search-form {
+            flex-direction: column;
+        }
+
+
+        .date-time {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+</style>
+
+
+<div class="appointment-page">
+
+
+    <!-- ================================
+         HEADER
+    ================================= -->
+
+    <div class="appointment-header">
+
+        <div>
+
+            <h1>
+                📅 Appointment Center
+            </h1>
+
+            <p>
+                Manage hospital appointments and schedules
+            </p>
+
+        </div>
+
+
+        {% if user.is_superuser or user|has_group:"Staff" %}
+
+            <a
+                href="{% url 'add_appointment' %}"
+                class="add-appointment"
+            >
+                + New Appointment
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================================
+         SEARCH
+    ================================= -->
+
+    <div class="appointment-search">
+
+        <form
+            method="GET"
+            class="search-form"
+        >
+
+            <input
+                type="text"
+                name="search"
+                placeholder="🔍 Search patient, doctor, reason or status..."
+                value="{{ search }}"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ================================
+         APPOINTMENTS
+    ================================= -->
+
+    <div class="appointment-grid">
+
+
+        {% for appointment in appointments %}
+
+
+            <div class="appointment-card">
+
+
+                <!-- Card Top -->
+
+                <div class="appointment-top">
+
+                    <div>
+
+                        <div class="appointment-number">
+                            APPOINTMENT #{{ appointment.id }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="calendar-icon">
+                        📅
+                    </div>
+
+                </div>
+
+
+                <!-- Card Body -->
+
+                <div class="appointment-body">
+
+
+                    <!-- Patient -->
+
+                    <h2>
+
+                        👤
+                        {{ appointment.patient.first_name }}
+                        {{ appointment.patient.last_name }}
+
+                    </h2>
+
+
+                    <!-- Doctor -->
+
+                    <div class="doctor-name">
+
+                        👨‍⚕️ Dr.
+                        {{ appointment.doctor.name }}
+
+                    </div>
+
+
+                    <!-- Date / Time -->
+
+                    <div class="date-time">
+
+
+                        <div class="date-box">
+
+                            <small>
+                                Date
+                            </small>
+
+                            <strong>
+                                📅
+                                {{ appointment.appointment_date }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="time-box">
+
+                            <small>
+                                Time
+                            </small>
+
+                            <strong>
+                                ⏰
+                                {{ appointment.appointment_time }}
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Reason -->
+
+                    <div class="reason">
+
+                        <small>
+                            📝 Reason
+                        </small>
+
+                        <p>
+                            {{ appointment.reason }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Status -->
+
+                    <div class="status-row">
+
+                        <span class="status-label">
+                            Appointment Status
+                        </span>
+
+
+                        {% if appointment.status == "Scheduled" %}
+
+                            <span class="status status-scheduled">
+                                Scheduled
+                            </span>
+
+
+                        {% elif appointment.status == "Completed" %}
+
+                            <span class="status status-completed">
+                                Completed
+                            </span>
+
+
+                        {% elif appointment.status == "Cancelled" %}
+
+                            <span class="status status-cancelled">
+                                Cancelled
+                            </span>
+
+
+                        {% else %}
+
+                            <span class="status">
+                                {{ appointment.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ================================
+                         ACTIONS
+                    ================================= -->
+
+                    <div class="appointment-actions">
+
+
+                        <!-- Doctor -->
+
+                        {% if user|has_group:"Doctor" %}
+
+                            <a
+                                href="{% url 'update_appointment_status' appointment.id %}"
+                                class="action-button status-button"
+                            >
+                                🩺 Status
+                            </a>
+
+                        {% endif %}
+
+                        <!-- Patient Payment -->
+
+                            <a
+                                href="{% url 'payment_page' appointment.id %}"
+                                class="action-button payment-button"
+                            >
+                                💳 Pay Now
+                            </a>
+
+
+                        <!-- Staff / Superuser -->
+
+                        {% if user.is_superuser or user|has_group:"Staff" %}
+
+                            <a
+                                href="{% url 'edit_appointment' appointment.id %}"
+                                class="action-button edit-button"
+                            >
+                                ✏️ Edit
+                            </a>
+
+                        {% endif %}
+
+
+                        <!-- Superuser -->
+
+                        {% if user.is_superuser %}
+
+                            <a
+                                href="{% url 'delete_appointment' appointment.id %}"
+                                class="action-button delete-button"
+                            >
+                                🗑️ Delete
+                            </a>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        {% empty %}
+
+
+            <div class="no-appointments">
+
+                <div class="icon">
+                    📅
+                </div>
+
+                <h2>
+                    No Appointments Found
+                </h2>
+
+                <p>
+                    There are currently no appointments
+                    matching your search.
+                </p>
+
+            </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    <!-- ================================
+         PAGINATION
+    ================================= -->
+
+    {% if appointments.has_other_pages %}
+
+        <div class="pagination">
+
+
+            {% if appointments.has_previous %}
+
+                <a
+                    href="?page=1{% if search %}&search={{ search }}{% endif %}"
+                >
+                    First
+                </a>
+
+
+                <a
+                    href="?page={{ appointments.previous_page_number }}{% if search %}&search={{ search }}{% endif %}"
+                >
+                    Previous
+                </a>
+
+            {% endif %}
+
+
+            <span class="current">
+
+                Page
+                {{ appointments.number }}
+                of
+                {{ appointments.paginator.num_pages }}
+
+            </span>
+
+
+            {% if appointments.has_next %}
+
+                <a
+                    href="?page={{ appointments.next_page_number }}{% if search %}&search={{ search }}{% endif %}"
+                >
+                    Next
+                </a>
+
+
+                <a
+                    href="?page={{ appointments.paginator.num_pages }}{% if search %}&search={{ search }}{% endif %}"
+                >
+                    Last
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    {% endif %}
+
+
+</div>
+
+{% endblock %}

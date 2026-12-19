@@ -1,0 +1,645 @@
+{% extends "base.html" %}
+{% load group_tags %}
+
+{% block title %}
+Update Appointment Status
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =========================
+       Page Background
+    ========================= */
+
+    .status-page {
+        min-height: 75vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 40px 20px;
+
+        animation: fadeIn 0.6s ease;
+    }
+
+
+    /* =========================
+       Main Card
+    ========================= */
+
+    .status-card {
+        width: 100%;
+        max-width: 520px;
+
+        background: rgba(255, 255, 255, 0.96);
+
+        padding: 35px;
+
+        border-radius: 18px;
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.12);
+
+        border: 1px solid rgba(0, 123, 255, 0.08);
+
+        animation: slideUp 0.6s ease;
+    }
+
+
+    /* =========================
+       Header
+    ========================= */
+
+    .status-header {
+        text-align: center;
+
+        margin-bottom: 30px;
+    }
+
+    .status-icon {
+        width: 70px;
+        height: 70px;
+
+        margin: 0 auto 15px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 50%;
+
+        background: #e8f4ff;
+
+        font-size: 34px;
+
+        animation: pulse 2s infinite;
+    }
+
+    .status-header h1 {
+        margin: 0 0 8px;
+
+        color: #222;
+
+        font-size: 28px;
+    }
+
+    .status-header p {
+        margin: 0;
+
+        color: #777;
+
+        font-size: 14px;
+    }
+
+
+    /* =========================
+       Appointment Information
+    ========================= */
+
+    .appointment-info {
+        background: #f8f9fa;
+
+        border-radius: 12px;
+
+        padding: 20px;
+
+        margin-bottom: 25px;
+
+        border-left: 4px solid #007bff;
+    }
+
+    .appointment-info h3 {
+        margin-top: 0;
+
+        margin-bottom: 15px;
+
+        color: #007bff;
+
+        font-size: 18px;
+    }
+
+    .info-row {
+        display: flex;
+
+        justify-content: space-between;
+
+        gap: 20px;
+
+        padding: 8px 0;
+
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: bold;
+
+        color: #555;
+    }
+
+    .info-value {
+        color: #333;
+
+        text-align: right;
+    }
+
+
+    /* =========================
+       Current Status
+    ========================= */
+
+    .current-status {
+        text-align: center;
+
+        margin-bottom: 25px;
+    }
+
+    .current-status p {
+        margin-bottom: 10px;
+
+        color: #666;
+
+        font-weight: bold;
+    }
+
+    .status-badge {
+        display: inline-block;
+
+        padding: 8px 18px;
+
+        border-radius: 25px;
+
+        font-size: 14px;
+
+        font-weight: bold;
+    }
+
+    .status-scheduled {
+        background: #d1ecf1;
+
+        color: #0c5460;
+    }
+
+    .status-completed {
+        background: #d4edda;
+
+        color: #155724;
+    }
+
+    .status-cancelled {
+        background: #f8d7da;
+
+        color: #721c24;
+    }
+
+
+    /* =========================
+       Form
+    ========================= */
+
+    .status-form {
+        margin-top: 20px;
+    }
+
+    .status-form label {
+        display: block;
+
+        margin-bottom: 8px;
+
+        font-weight: bold;
+
+        color: #333;
+    }
+
+    .status-form select {
+        width: 100%;
+
+        padding: 13px;
+
+        border: 1px solid #ccc;
+
+        border-radius: 8px;
+
+        font-size: 15px;
+
+        background: white;
+
+        box-sizing: border-box;
+
+        cursor: pointer;
+    }
+
+    .status-form select:focus {
+        outline: none;
+
+        border-color: #007bff;
+
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12);
+    }
+
+
+    /* =========================
+       Buttons
+    ========================= */
+
+    .button-group {
+        display: flex;
+
+        gap: 12px;
+
+        margin-top: 25px;
+    }
+
+    .update-button,
+    .back-button {
+        flex: 1;
+
+        padding: 12px;
+
+        border-radius: 8px;
+
+        text-align: center;
+
+        font-weight: bold;
+
+        font-size: 15px;
+
+        text-decoration: none;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+    }
+
+    .update-button {
+        border: none;
+
+        background: #007bff;
+
+        color: white;
+    }
+
+    .update-button:hover {
+        background: #0056b3;
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 5px 12px rgba(0, 123, 255, 0.25);
+    }
+
+    .back-button {
+        background: #6c757d;
+
+        color: white;
+    }
+
+    .back-button:hover {
+        background: #545b62;
+
+        transform: translateY(-2px);
+    }
+
+
+    /* =========================
+       Doctor Notice
+    ========================= */
+
+    .doctor-notice {
+        margin-top: 20px;
+
+        padding: 12px;
+
+        border-radius: 8px;
+
+        background: #fff8e1;
+
+        color: #856404;
+
+        font-size: 13px;
+
+        text-align: center;
+    }
+
+
+    /* =========================
+       Animations
+    ========================= */
+
+    @keyframes fadeIn {
+
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+    }
+
+    @keyframes slideUp {
+
+        from {
+            opacity: 0;
+
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+    }
+
+    @keyframes pulse {
+
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.08);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+
+    }
+
+
+    /* =========================
+       Mobile
+    ========================= */
+
+    @media (max-width: 600px) {
+
+        .status-page {
+            padding: 20px 10px;
+        }
+
+        .status-card {
+            padding: 25px 20px;
+        }
+
+        .info-row {
+            flex-direction: column;
+
+            gap: 3px;
+        }
+
+        .info-value {
+            text-align: left;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+    }
+
+</style>
+
+
+<div class="status-page">
+
+    <div class="status-card">
+
+
+        <!-- =========================
+             Header
+        ========================= -->
+
+        <div class="status-header">
+
+            <div class="status-icon">
+                📋
+            </div>
+
+            <h1>
+                Update Appointment
+            </h1>
+
+            <p>
+                Update the status of this appointment
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             Appointment Information
+        ========================= -->
+
+        <div class="appointment-info">
+
+            <h3>
+                📅 Appointment Details
+            </h3>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Patient
+                </span>
+
+                <span class="info-value">
+
+                    {{ appointment.patient.first_name }}
+                    {{ appointment.patient.last_name }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Doctor
+                </span>
+
+                <span class="info-value">
+
+                    Dr. {{ appointment.doctor.name }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Date
+                </span>
+
+                <span class="info-value">
+
+                    {{ appointment.appointment_date }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Time
+                </span>
+
+                <span class="info-value">
+
+                    {{ appointment.appointment_time }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Reason
+                </span>
+
+                <span class="info-value">
+
+                    {{ appointment.reason }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             Current Status
+        ========================= -->
+
+        <div class="current-status">
+
+            <p>
+                Current Status
+            </p>
+
+
+            {% if appointment.status == "Scheduled" %}
+
+                <span class="status-badge status-scheduled">
+                    Scheduled
+                </span>
+
+            {% elif appointment.status == "Completed" %}
+
+                <span class="status-badge status-completed">
+                    Completed
+                </span>
+
+            {% elif appointment.status == "Cancelled" %}
+
+                <span class="status-badge status-cancelled">
+                    Cancelled
+                </span>
+
+            {% else %}
+
+                <span class="status-badge">
+                    {{ appointment.status }}
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =========================
+             Update Form
+        ========================= -->
+
+        <form
+            method="POST"
+            class="status-form"
+        >
+
+            {% csrf_token %}
+
+
+            <label for="status">
+                Select New Status
+            </label>
+
+
+            <select
+                name="status"
+                id="status"
+                required
+            >
+
+                <option value="">
+                    -- Select Status --
+                </option>
+
+
+                <option value="Completed">
+                    Completed
+                </option>
+
+
+                <option value="Cancelled">
+                    Cancelled
+                </option>
+
+            </select>
+
+
+            <div class="button-group">
+
+                <button
+                    type="submit"
+                    class="update-button"
+                >
+                    ✓ Update Status
+                </button>
+
+
+                <a
+                    href="{% url 'appointment_list' %}"
+                    class="back-button"
+                >
+                    ← Back
+                </a>
+
+            </div>
+
+        </form>
+
+
+        <!-- =========================
+             Notice
+        ========================= -->
+
+        <div class="doctor-notice">
+
+            👨‍⚕️ As a doctor, you can update only
+            the status of your own appointments.
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

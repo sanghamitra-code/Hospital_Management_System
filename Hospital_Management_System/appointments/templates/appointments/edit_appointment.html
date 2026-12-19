@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Appointment
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .form-container {
+        width: 500px;
+        margin: 40px auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px gray;
+    }
+
+    .form-container h1 {
+        text-align: center;
+    }
+
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 18px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        height: 80px;
+        resize: vertical;
+    }
+
+    .update-button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .update-button:hover {
+        background-color: #0056b3;
+    }
+
+    .back-button {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .back-button a {
+        text-decoration: none;
+        background-color: #343a40;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 5px;
+    }
+
+</style>
+
+
+<div class="form-container">
+
+    <h1>Hospital Management System</h1>
+
+    <h2>Edit Appointment</h2>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- Patient -->
+
+        <label>Patient:</label>
+
+        <select name="patient" required>
+
+            {% for patient in patients %}
+
+                <option
+                    value="{{ patient.id }}"
+                    {% if patient.id == appointment.patient.id %}
+                        selected
+                    {% endif %}
+                >
+
+                    {{ patient.first_name }}
+                    {{ patient.last_name }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Doctor -->
+
+        <label>Doctor:</label>
+
+        <select name="doctor" required>
+
+            {% for doctor in doctors %}
+
+                <option
+                    value="{{ doctor.id }}"
+                    {% if doctor.id == appointment.doctor.id %}
+                        selected
+                    {% endif %}
+                >
+
+                    Dr. {{ doctor.name }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Date -->
+
+        <label>Appointment Date:</label>
+
+        <input
+            type="date"
+            name="appointment_date"
+            value="{{ appointment.appointment_date|date:'Y-m-d' }}"
+            required
+        >
+
+
+        <!-- Time -->
+
+        <label>Appointment Time:</label>
+
+        <input
+            type="time"
+            name="appointment_time"
+            value="{{ appointment.appointment_time|time:'H:i' }}"
+            required
+        >
+
+
+        <!-- Reason -->
+
+        <label>Reason:</label>
+
+        <textarea
+            name="reason"
+            required
+        >{{ appointment.reason }}</textarea>
+
+
+        <!-- Status -->
+
+        <label>Status:</label>
+
+        <select name="status" required>
+
+            <option
+                value="Scheduled"
+                {% if appointment.status == "Scheduled" %}
+                    selected
+                {% endif %}
+            >
+                Scheduled
+            </option>
+
+            <option
+                value="Completed"
+                {% if appointment.status == "Completed" %}
+                    selected
+                {% endif %}
+            >
+                Completed
+            </option>
+
+            <option
+                value="Cancelled"
+                {% if appointment.status == "Cancelled" %}
+                    selected
+                {% endif %}
+            >
+                Cancelled
+            </option>
+
+        </select>
+
+
+        <button
+            type="submit"
+            class="update-button"
+        >
+            Update Appointment
+        </button>
+
+    </form>
+
+
+    <div class="back-button">
+
+        <a href="{% url 'appointment_list' %}">
+            Back to Appointment List
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

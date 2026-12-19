@@ -1,0 +1,1283 @@
+{% extends "base.html" %}
+{% load group_tags %}
+
+{% block title %}
+Doctors | Hospital Management System
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   MAIN PAGE
+===================================================== */
+
+.doctor-page {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 20px;
+    position: relative;
+}
+
+
+/* Background watermark */
+
+.doctor-page::before {
+    content: "⚕";
+    position: fixed;
+    right: 50px;
+    bottom: 20px;
+    font-size: 280px;
+    color: rgba(0, 123, 255, 0.035);
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.doctor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 30px;
+    padding: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #007bff,
+        #084298
+    );
+
+    border-radius: 18px;
+
+    color: white;
+
+    box-shadow:
+        0 10px 30px rgba(0, 80, 180, 0.25);
+
+    animation: slideDown 0.6s ease;
+}
+
+.doctor-header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.doctor-header p {
+    margin: 7px 0 0;
+    opacity: 0.85;
+    font-size: 15px;
+}
+
+
+/* Add Doctor */
+
+.add-doctor {
+    text-decoration: none;
+
+    background: white;
+    color: #007bff;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.add-doctor:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 15px rgba(0,0,0,0.2);
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.statistics-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    box-shadow:
+        0 6px 20px rgba(0,0,0,0.08);
+
+    transition: 0.3s;
+
+    animation: fadeUp 0.6s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.12);
+}
+
+.stat-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    font-size: 32px;
+
+    background: #e7f1ff;
+}
+
+.stat-card:nth-child(2) .stat-icon {
+    background: #e8f5e9;
+}
+
+.stat-content h3 {
+    margin: 0 0 5px;
+
+    color: #777;
+
+    font-size: 14px;
+
+    font-weight: normal;
+}
+
+.stat-content strong {
+    color: #222;
+
+    font-size: 30px;
+}
+
+
+/* =====================================================
+   CHARTS
+===================================================== */
+
+.charts-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+
+    margin-bottom: 35px;
+}
+
+.chart-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 6px 20px rgba(0,0,0,0.08);
+
+    animation: fadeUp 0.7s ease;
+}
+
+.chart-header {
+    margin-bottom: 20px;
+}
+
+.chart-header h2 {
+    margin: 0;
+
+    color: #222;
+
+    font-size: 20px;
+}
+
+.chart-header p {
+    margin: 5px 0 0;
+
+    color: #888;
+
+    font-size: 13px;
+}
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+
+    height: 330px;
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.doctor-search {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    margin-bottom: 35px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.08);
+}
+
+.search-form {
+    display: flex;
+
+    gap: 12px;
+}
+
+.search-form input {
+    flex: 1;
+
+    padding: 13px 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.search-form input:focus {
+    border-color: #0d6efd;
+
+    box-shadow:
+        0 0 0 3px rgba(13,110,253,0.1);
+}
+
+.search-form button {
+    border: none;
+
+    padding: 13px 25px;
+
+    border-radius: 8px;
+
+    background: #0d6efd;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.search-form button:hover {
+    background: #084298;
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   DOCTOR INFORMATION HEADER
+===================================================== */
+
+.doctor-info-bar {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.doctor-info-bar h2 {
+    margin: 0;
+
+    color: #333;
+
+    font-size: 22px;
+}
+
+.doctor-count {
+    background: #e8f3ff;
+
+    color: #007bff;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    font-weight: 600;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   DOCTOR GRID
+===================================================== */
+
+.doctor-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+/* =====================================================
+   DOCTOR CARD
+===================================================== */
+
+.doctor-card {
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,0.08);
+
+    border: 1px solid #edf2f7;
+
+    transition: all 0.3s ease;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.doctor-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #007bff,
+        #00c6ff
+    );
+}
+
+.doctor-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 14px 30px rgba(0,0,0,0.13);
+}
+
+
+/* =====================================================
+   DOCTOR PROFILE
+===================================================== */
+
+.doctor-profile {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.doctor-avatar {
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #007bff,
+        #00b4db
+    );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    flex-shrink: 0;
+}
+
+.doctor-name {
+    margin: 0;
+
+    color: #222;
+
+    font-size: 21px;
+}
+
+.doctor-id {
+    color: #888;
+
+    font-size: 13px;
+
+    margin-top: 5px;
+}
+
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.doctor-actions {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 10px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #eee;
+}
+
+.view-button,
+.edit-button,
+.delete-button {
+    flex: 1;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    padding: 10px;
+
+    border-radius: 7px;
+
+    font-weight: 600;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+
+/* View */
+
+.view-button {
+    background: #f1e8ff;
+
+    color: #6f42c1;
+}
+
+.view-button:hover {
+    background: #6f42c1;
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* Edit */
+
+.edit-button {
+    background: #e8f3ff;
+
+    color: #007bff;
+}
+
+.edit-button:hover {
+    background: #007bff;
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* Delete */
+
+.delete-button {
+    background: #fff0f1;
+
+    color: #dc3545;
+}
+
+.delete-button:hover {
+    background: #dc3545;
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   NO DOCTORS
+===================================================== */
+
+.no-doctors {
+    grid-column: 1 / -1;
+
+    background: white;
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,0.08);
+
+    color: #777;
+}
+
+.no-doctors-icon {
+    font-size: 50px;
+
+    margin-bottom: 10px;
+}
+
+.no-doctors h3 {
+    color: #333;
+
+    margin-bottom: 5px;
+}
+
+
+/* =====================================================
+   PAGINATION
+===================================================== */
+
+.pagination {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 35px;
+}
+
+.pagination a,
+.pagination span {
+    padding: 9px 14px;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+.pagination a {
+    background: white;
+
+    color: #007bff;
+
+    border: 1px solid #ddd;
+
+    transition: 0.3s;
+}
+
+.pagination a:hover {
+    background: #007bff;
+
+    color: white;
+
+    border-color: #007bff;
+}
+
+.pagination .current {
+    background: #007bff;
+
+    color: white;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes slideDown {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .doctor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .doctor-info-bar {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    .doctor-actions {
+        flex-direction: column;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+
+}
+
+</style>
+
+
+<div class="doctor-page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <div class="doctor-header">
+
+        <div>
+
+            <h1>
+                👨‍⚕️ Doctor Management
+            </h1>
+
+            <p>
+                Manage hospital doctors and their profiles
+            </p>
+
+        </div>
+
+
+        {% if user.is_superuser or user|has_group:"Admin" %}
+
+            <a
+                href="{% url 'add_doctor' %}"
+                class="add-doctor"
+            >
+                + Add Doctor
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================== -->
+
+    <div class="statistics-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👨‍⚕️
+            </div>
+
+            <div class="stat-content">
+
+                <h3>
+                    Total Doctors
+                </h3>
+
+                <strong>
+                    {{ total_doctors }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🏥
+            </div>
+
+            <div class="stat-content">
+
+                <h3>
+                    Total Specializations
+                </h3>
+
+                <strong>
+                    {{ total_specializations }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         CHARTS
+    ================================================== -->
+
+    <div class="charts-grid">
+
+
+        <!-- PIE CHART -->
+
+        <div class="chart-card">
+
+            <div class="chart-header">
+
+                <h2>
+                    🥧 Doctors by Specialization
+                </h2>
+
+                <p>
+                    Distribution of doctors across specializations
+                </p>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="specializationPieChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- BAR CHART -->
+
+        <div class="chart-card">
+
+            <div class="chart-header">
+
+                <h2>
+                    📊 Doctors per Specialization
+                </h2>
+
+                <p>
+                    Number of doctors in each specialization
+                </p>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="specializationBarChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SEARCH
+    ================================================== -->
+
+    <div class="doctor-search">
+
+        <form
+            method="GET"
+            class="search-form"
+        >
+
+            <input
+                type="text"
+                name="search"
+                placeholder="🔍 Search doctor by name, specialization, phone..."
+                value="{{ search }}"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- =================================================
+         DOCTOR INFORMATION
+    ================================================== -->
+
+    <div class="doctor-info-bar">
+
+        <h2>
+            Doctor Records
+        </h2>
+
+        <div class="doctor-count">
+
+            Page {{ doctors.number }}
+            of
+            {{ doctors.paginator.num_pages }}
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         DOCTOR CARDS
+    ================================================== -->
+
+    <div class="doctor-grid">
+
+        {% for doctor in doctors %}
+
+            <div class="doctor-card">
+
+
+                <!-- Doctor Profile -->
+
+                <div class="doctor-profile">
+
+                    <div class="doctor-avatar">
+
+                        {{ doctor.name|first|upper }}
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="doctor-name">
+
+                            Dr. {{ doctor.name }}
+
+                        </h3>
+
+                        <div class="doctor-id">
+
+                            Doctor ID: #{{ doctor.id }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     ONLY ACTION BUTTONS
+                ================================================== -->
+
+                <div class="doctor-actions">
+
+
+                    <!-- View -->
+
+                    <a
+                        href="{% url 'doctor_profile' doctor.id %}"
+                        class="view-button"
+                    >
+                        👁️ View
+                    </a>
+
+
+                    <!-- Edit / Delete -->
+
+                    {% if user.is_superuser or user|has_group:"Admin" %}
+
+                        <a
+                            href="{% url 'edit_doctor' doctor.id %}"
+                            class="edit-button"
+                        >
+                            ✏️ Edit
+                        </a>
+
+                        <a
+                            href="{% url 'delete_doctor' doctor.id %}"
+                            class="delete-button"
+                        >
+                            🗑️ Delete
+                        </a>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+        {% empty %}
+
+
+            <div class="no-doctors">
+
+                <div class="no-doctors-icon">
+                    👨‍⚕️
+                </div>
+
+                <h3>
+                    No Doctors Found
+                </h3>
+
+                <p>
+                    There are currently no doctors matching your search.
+                </p>
+
+            </div>
+
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =================================================
+         PAGINATION
+    ================================================== -->
+
+    {% if doctors.has_other_pages %}
+
+        <div class="pagination">
+
+
+            {% if doctors.has_previous %}
+
+                <a
+                    href="?page=1{% if search %}&search={{ search }}{% endif %}"
+                >
+                    « First
+                </a>
+
+
+                <a
+                    href="?page={{ doctors.previous_page_number }}{% if search %}&search={{ search }}{% endif %}"
+                >
+                    ‹ Previous
+                </a>
+
+            {% endif %}
+
+
+            <span class="current">
+
+                Page {{ doctors.number }}
+                of
+                {{ doctors.paginator.num_pages }}
+
+            </span>
+
+
+            {% if doctors.has_next %}
+
+                <a
+                    href="?page={{ doctors.next_page_number }}{% if search %}&search={{ search }}{% endif %}"
+                >
+                    Next ›
+                </a>
+
+
+                <a
+                    href="?page={{ doctors.paginator.num_pages }}{% if search %}&search={{ search }}{% endif %}"
+                >
+                    Last »
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    {% endif %}
+
+
+</div>
+
+
+<!-- =====================================================
+     CHART.JS
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{{ specialization_data|json_script:"specialization-data" }}
+
+<script>
+
+/* =====================================================
+   GET DATA FROM DJANGO
+===================================================== */
+
+const specializationData =
+    JSON.parse(
+        document.getElementById(
+            "specialization-data"
+        ).textContent
+    );
+
+
+const specializationNames =
+    specializationData.map(
+        item => item.name
+    );
+
+
+const specializationCounts =
+    specializationData.map(
+        item => item.count
+    );
+
+
+/* =====================================================
+   PIE CHART
+===================================================== */
+
+const pieCanvas =
+    document.getElementById(
+        "specializationPieChart"
+    );
+
+
+if (
+    pieCanvas &&
+    specializationData.length > 0
+) {
+
+    new Chart(
+        pieCanvas,
+        {
+            type: "pie",
+
+            data: {
+
+                labels:
+                    specializationNames,
+
+                datasets: [
+
+                    {
+                        data:
+                            specializationCounts,
+
+                        borderWidth: 2
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom"
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   BAR CHART
+===================================================== */
+
+const barCanvas =
+    document.getElementById(
+        "specializationBarChart"
+    );
+
+
+if (
+    barCanvas &&
+    specializationData.length > 0
+) {
+
+    new Chart(
+        barCanvas,
+        {
+            type: "bar",
+
+            data: {
+
+                labels:
+                    specializationNames,
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Number of Doctors",
+
+                        data:
+                            specializationCounts,
+
+                        borderWidth: 1
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+
+                            precision: 0
+
+                        }
+
+                    }
+
+                },
+
+                plugins: {
+
+                    legend: {
+
+                        display: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+{% endblock %}

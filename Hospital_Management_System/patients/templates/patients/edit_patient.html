@@ -1,0 +1,547 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Patient
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .patient-page {
+        min-height: 80vh;
+        padding: 40px 20px;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .patient-form-container {
+        max-width: 900px;
+        margin: auto;
+        background: rgba(255,255,255,0.97);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        animation: slideUp 0.6s ease;
+    }
+
+    .form-header {
+        background: linear-gradient(135deg,#007bff,#00a8ff);
+        color: white;
+        padding: 35px;
+        text-align: center;
+    }
+
+    .form-icon {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        font-size: 38px;
+        animation: pulse 2s infinite;
+    }
+
+    .form-header h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+    }
+
+    .form-header p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 15px;
+    }
+
+    .form-body {
+        padding: 35px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 22px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        margin-bottom: 7px;
+        font-weight: bold;
+        color: #333;
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d5d9df;
+        border-radius: 8px;
+        background: white;
+        font-size: 15px;
+        box-sizing: border-box;
+        transition: 0.25s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0,123,255,0.12);
+        transform: translateY(-1px);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    .field-error {
+        color: #dc3545;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .form-errors {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border-left: 4px solid #dc3545;
+    }
+
+    .required {
+        color: #dc3545;
+    }
+
+    .button-area {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #eee;
+    }
+
+    .update-button,
+    .back-button {
+        text-decoration: none;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .update-button {
+        background: #007bff;
+        color: white;
+    }
+
+    .update-button:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0,123,255,0.25);
+    }
+
+    .back-button {
+        background: #6c757d;
+        color: white;
+    }
+
+    .back-button:hover {
+        background: #545b62;
+        transform: translateY(-2px);
+    }
+
+    .patient-id {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #777;
+        font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.08);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    @media (max-width:700px) {
+
+        .patient-page {
+            padding: 20px 10px;
+        }
+
+        .form-header {
+            padding: 28px 20px;
+        }
+
+        .form-body {
+            padding: 25px 20px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group.full-width {
+            grid-column: auto;
+        }
+
+        .button-area {
+            flex-direction: column;
+        }
+
+        .update-button,
+        .back-button {
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+    }
+
+</style>
+
+
+<div class="patient-page">
+
+    <div class="patient-form-container">
+
+
+        <!-- Header -->
+
+        <div class="form-header">
+
+            <div class="form-icon">
+                ✏️
+            </div>
+
+            <h1>
+                Edit Patient
+            </h1>
+
+            <p>
+                Update patient information
+            </p>
+
+        </div>
+
+
+        <!-- Form -->
+
+        <div class="form-body">
+
+            <div class="patient-id">
+
+                Patient ID:
+                <strong>#{{ patient.id }}</strong>
+
+            </div>
+
+
+            {% if form.non_field_errors %}
+
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="form-grid">
+
+
+                    <!-- First Name -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.first_name.id_for_label }}">
+
+                            First Name
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.first_name }}
+
+                        {% for error in form.first_name.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Last Name -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.last_name.id_for_label }}">
+
+                            Last Name
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.last_name }}
+
+                        {% for error in form.last_name.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Date of Birth -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.date_of_birth.id_for_label }}">
+
+                            Date of Birth
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.date_of_birth }}
+
+                        {% for error in form.date_of_birth.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Gender -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.gender.id_for_label }}">
+
+                            Gender
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.gender }}
+
+                        {% for error in form.gender.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Phone -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.phone.id_for_label }}">
+
+                            Phone
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.phone }}
+
+                        {% for error in form.phone.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Email
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Blood Group -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.blood_group.id_for_label }}">
+
+                            Blood Group
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.blood_group }}
+
+                        {% for error in form.blood_group.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Emergency Contact -->
+
+                    <div class="form-group">
+
+                        <label for="{{ form.emergency_contact.id_for_label }}">
+
+                            Emergency Contact
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.emergency_contact }}
+
+                        {% for error in form.emergency_contact.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Address -->
+
+                    <div class="form-group full-width">
+
+                        <label for="{{ form.address.id_for_label }}">
+
+                            Address
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.address }}
+
+                        {% for error in form.address.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Buttons -->
+
+                <div class="button-area">
+
+                    <a
+                        href="{% url 'patient_list' %}"
+                        class="back-button"
+                    >
+                        ← Back to Patients
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="update-button"
+                    >
+                        ✓ Update Patient
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

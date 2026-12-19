@@ -1,0 +1,1005 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Doctor
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   DOCTOR PAGE
+===================================================== */
+
+.doctor-page {
+    min-height: 85vh;
+    padding: 45px 20px;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(0, 123, 255, 0.10),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(40, 167, 69, 0.10),
+            transparent 30%
+        );
+
+    animation: pageFade 0.7s ease;
+}
+
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.doctor-form-container {
+    max-width: 950px;
+    margin: auto;
+
+    background: rgba(255, 255, 255, 0.98);
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.12);
+
+    animation: doctorSlide 0.7s ease;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.doctor-header {
+    position: relative;
+
+    padding: 40px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f2027,
+            #203a43,
+            #2c5364
+        );
+
+    color: white;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+.doctor-header::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.06);
+
+    top: -80px;
+    left: -60px;
+
+    animation: floatingCircle 5s infinite ease-in-out;
+}
+
+
+.doctor-header::after {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.05);
+
+    bottom: -120px;
+    right: -80px;
+
+    animation: floatingCircle 6s infinite ease-in-out reverse;
+}
+
+
+/* =====================================================
+   ICON
+===================================================== */
+
+.doctor-icon {
+    position: relative;
+
+    z-index: 2;
+
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.15);
+
+    border: 2px solid rgba(255,255,255,0.35);
+
+    font-size: 42px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.15);
+
+    animation: doctorPulse 2.5s infinite;
+}
+
+
+.doctor-header h1 {
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0 0 8px;
+
+    font-size: 32px;
+}
+
+
+.doctor-header p {
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0;
+
+    color: rgba(255,255,255,0.85);
+
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   FORM BODY
+===================================================== */
+
+.doctor-form-body {
+    padding: 40px;
+}
+
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.section-title {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+    color: #263238;
+
+    font-size: 19px;
+
+    font-weight: bold;
+}
+
+
+.section-title-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #e8f5e9;
+
+    color: #28a745;
+
+    font-size: 19px;
+}
+
+
+/* =====================================================
+   LOGIN INFORMATION BOX
+===================================================== */
+
+.login-info-box {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 28px;
+
+    padding: 16px 18px;
+
+    border-radius: 10px;
+
+    background: #fff8e1;
+
+    border-left: 4px solid #ffc107;
+
+    color: #665c35;
+
+    font-size: 13px;
+}
+
+
+.login-info-icon {
+    font-size: 20px;
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   FORM GRID
+===================================================== */
+
+.doctor-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 23px;
+}
+
+
+/* =====================================================
+   FORM GROUP
+===================================================== */
+
+.doctor-form-group {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.doctor-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.doctor-form-group label {
+    margin-bottom: 8px;
+
+    color: #37474f;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+.required {
+    color: #dc3545;
+
+    margin-left: 3px;
+}
+
+
+/* =====================================================
+   INPUT + SELECT
+===================================================== */
+
+.doctor-form-group input,
+.doctor-form-group select {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d8dee3;
+
+    border-radius: 10px;
+
+    background: #fafbfc;
+
+    color: #263238;
+
+    font-size: 15px;
+
+    transition: all 0.25s ease;
+}
+
+
+.doctor-form-group input:hover,
+.doctor-form-group select:hover {
+    border-color: #adb5bd;
+
+    background: white;
+}
+
+
+.doctor-form-group input:focus,
+.doctor-form-group select:focus {
+    outline: none;
+
+    background: white;
+
+    border-color: #28a745;
+
+    box-shadow:
+        0 0 0 4px rgba(40,167,69,0.10);
+
+    transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   HINT
+===================================================== */
+
+.input-hint {
+    margin-top: 6px;
+
+    color: #8a949c;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.error-message {
+    margin-top: 6px;
+
+    color: #dc3545;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   INFORMATION BOX
+===================================================== */
+
+.doctor-info-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 28px;
+
+    padding: 15px 18px;
+
+    border-radius: 10px;
+
+    background: #f0f9ff;
+
+    border-left: 4px solid #007bff;
+
+    color: #495057;
+
+    font-size: 13px;
+}
+
+
+.doctor-info-icon {
+    font-size: 20px;
+}
+
+
+/* =====================================================
+   FORM FOOTER
+===================================================== */
+
+.form-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 35px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #eeeeee;
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.back-button {
+    text-decoration: none;
+
+    padding: 12px 20px;
+
+    border-radius: 9px;
+
+    background: #f1f3f5;
+
+    color: #495057;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+.back-button:hover {
+    background: #dee2e6;
+
+    transform: translateX(-3px);
+}
+
+
+/* =====================================================
+   SAVE BUTTON
+===================================================== */
+
+.save-doctor-button {
+    border: none;
+
+    padding: 13px 25px;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #28a745,
+            #20c997
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 15px rgba(40,167,69,0.22);
+
+    transition: all 0.3s ease;
+}
+
+
+.save-doctor-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 22px rgba(40,167,69,0.30);
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes pageFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes doctorSlide {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes doctorPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+@keyframes floatingCircle {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(20px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .doctor-page {
+        padding: 20px 10px;
+    }
+
+    .doctor-header {
+        padding: 30px 20px;
+    }
+
+    .doctor-header h1 {
+        font-size: 26px;
+    }
+
+    .doctor-form-body {
+        padding: 25px 20px;
+    }
+
+    .doctor-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .form-footer {
+        flex-direction: column-reverse;
+
+        gap: 15px;
+
+        align-items: stretch;
+    }
+
+    .back-button,
+    .save-doctor-button {
+        width: 100%;
+
+        text-align: center;
+
+        box-sizing: border-box;
+    }
+}
+
+</style>
+
+
+<!-- =====================================================
+     PAGE
+===================================================== -->
+
+<div class="doctor-page">
+
+    <div class="doctor-form-container">
+
+
+        <!-- HEADER -->
+
+        <div class="doctor-header">
+
+            <div class="doctor-icon">
+                🩺
+            </div>
+
+            <h1>
+                Add New Doctor
+            </h1>
+
+            <p>
+                Register a medical professional in the hospital system
+            </p>
+
+        </div>
+
+
+        <!-- FORM BODY -->
+
+        <div class="doctor-form-body">
+
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+                    👨‍⚕️
+                </div>
+
+                Doctor Information
+
+            </div>
+
+
+            <!-- LOGIN INFORMATION -->
+
+            <div class="login-info-box">
+
+                <div class="login-info-icon">
+                    🔐
+                </div>
+
+                <div>
+
+                    <strong>Doctor Login Account</strong>
+
+                    <br>
+
+                    Create a username and password for this doctor.
+                    The doctor will use these credentials to login
+                    to the hospital management system.
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="doctor-form-grid">
+
+
+                    <!-- USERNAME -->
+
+                    <div class="doctor-form-group">
+
+                        <label for="username">
+
+                            Username
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter login username"
+                            autocomplete="username"
+                            required
+                        >
+
+                        <div class="input-hint">
+
+                            Example: dr_rajesh
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="doctor-form-group">
+
+                        <label for="password">
+
+                            Password
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter login password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <div class="input-hint">
+
+                            This password will be used by the doctor to login.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DOCTOR NAME -->
+
+                    <div class="doctor-form-group">
+
+                        <label for="name">
+
+                            Doctor Name
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter doctor's full name"
+                            required
+                        >
+
+                        <div class="input-hint">
+
+                            Example: Rajesh Kumar
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="doctor-form-group">
+
+                        <label for="department">
+
+                            Department
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select
+                            id="department"
+                            name="department"
+                            required
+                        >
+
+                            <option value="">
+                                -- Select Department --
+                            </option>
+
+                            {% for department in departments %}
+
+                                <option value="{{ department.id }}">
+
+                                    {{ department.name }}
+
+                                </option>
+
+                            {% empty %}
+
+                                <option value="">
+                                    No departments available
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <div class="input-hint">
+
+                            Select the doctor's hospital department.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SPECIALIZATION -->
+
+                    <div class="doctor-form-group">
+
+                        <label for="specialization">
+
+                            Specialization
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="specialization"
+                            name="specialization"
+                            placeholder="e.g. Cardiology"
+                            required
+                        >
+
+                        <div class="input-hint">
+
+                            Enter doctor's medical specialization.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="doctor-form-group">
+
+                        <label for="phone">
+
+                            Phone Number
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            maxlength="15"
+                            required
+                        >
+
+                        <div class="input-hint">
+
+                            Enter a valid contact number.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="doctor-form-group">
+
+                        <label for="email">
+
+                            Email Address
+
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="doctor@example.com"
+                        >
+
+                        <div class="input-hint">
+
+                            Optional email address.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EXPERIENCE -->
+
+                    <div class="doctor-form-group">
+
+                        <label for="experience">
+
+                            Experience
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="experience"
+                            name="experience"
+                            min="0"
+                            placeholder="Years of experience"
+                            required
+                        >
+
+                        <div class="input-hint">
+
+                            Enter total professional experience in years.
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- INFORMATION BOX -->
+
+                <div class="doctor-info-box">
+
+                    <div class="doctor-info-icon">
+                        ℹ️
+                    </div>
+
+                    <div>
+
+                        Make sure the doctor's information,
+                        department and login credentials are
+                        accurate before saving the record.
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-footer">
+
+                    <a
+                        href="{% url 'doctor_list' %}"
+                        class="back-button"
+                    >
+
+                        ← Back to Doctors
+
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="save-doctor-button"
+                    >
+
+                        ✓ Add Doctor
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

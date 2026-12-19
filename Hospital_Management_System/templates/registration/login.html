@@ -1,0 +1,911 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   LOGIN PAGE
+===================================================== */
+
+.login-page {
+    min-height: 85vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e8f4ff,
+            #f5fbff,
+            #eaf7f5
+        );
+
+    animation: pageFade 0.8s ease;
+}
+
+
+/* =====================================================
+   BACKGROUND CIRCLES
+===================================================== */
+
+.login-page::before {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(0, 123, 255, 0.10);
+
+    top: -150px;
+    left: -100px;
+
+    animation:
+        floatingCircle 7s infinite ease-in-out;
+}
+
+
+.login-page::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(40, 167, 69, 0.10);
+
+    bottom: -140px;
+    right: -80px;
+
+    animation:
+        floatingCircle 6s infinite ease-in-out reverse;
+}
+
+
+/* =====================================================
+   LOGIN CARD
+===================================================== */
+
+.login-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 430px;
+
+    background:
+        rgba(255, 255, 255, 0.96);
+
+    padding: 38px;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0, 80, 150, 0.15);
+
+    border:
+        1px solid rgba(255,255,255,0.8);
+
+    animation:
+        loginSlide 0.8s ease;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.login-container:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0, 80, 150, 0.20);
+}
+
+
+/* =====================================================
+   HOSPITAL LOGO
+===================================================== */
+
+.hospital-logo {
+
+    width: 85px;
+    height: 85px;
+
+    margin:
+        0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #007bff,
+            #00b4d8
+        );
+
+    color: white;
+
+    font-size: 42px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,123,255,0.25);
+
+    animation:
+        logoFloat 3s infinite ease-in-out;
+}
+
+
+/* =====================================================
+   HEADINGS
+===================================================== */
+
+.login-container h1 {
+
+    text-align: center;
+
+    margin:
+        0 0 8px;
+
+    color:
+        #12344d;
+
+    font-size:
+        25px;
+
+    font-weight:
+        700;
+}
+
+
+.login-container h2 {
+
+    text-align: center;
+
+    margin:
+        0 0 8px;
+
+    color:
+        #007bff;
+
+    font-size:
+        21px;
+}
+
+
+.login-subtitle {
+
+    text-align: center;
+
+    color:
+        #7a8793;
+
+    font-size:
+        14px;
+
+    margin:
+        0 0 30px;
+}
+
+
+/* =====================================================
+   ERROR MESSAGE
+===================================================== */
+
+.error-message {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    background:
+        #fff0f1;
+
+    color:
+        #b02a37;
+
+    border:
+        1px solid #f5c2c7;
+
+    padding:
+        12px 15px;
+
+    border-radius:
+        9px;
+
+    margin-bottom:
+        22px;
+
+    text-align:
+        center;
+
+    font-size:
+        14px;
+
+    animation:
+        errorShake 0.5s ease;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.login-form {
+
+    width:
+        100%;
+}
+
+
+/* =====================================================
+   FORM GROUP
+===================================================== */
+
+.form-group {
+
+    margin-bottom:
+        20px;
+}
+
+
+.form-group label {
+
+    display:
+        block;
+
+    margin-bottom:
+        8px;
+
+    color:
+        #34495e;
+
+    font-size:
+        14px;
+
+    font-weight:
+        600;
+}
+
+
+/* =====================================================
+   INPUT WRAPPER
+===================================================== */
+
+.input-wrapper {
+
+    position:
+        relative;
+}
+
+
+.input-icon {
+
+    position:
+        absolute;
+
+    left:
+        14px;
+
+    top:
+        50%;
+
+    transform:
+        translateY(-50%);
+
+    font-size:
+        18px;
+
+    z-index:
+        2;
+
+    transition:
+        0.25s;
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.form-group input {
+
+    width:
+        100%;
+
+    box-sizing:
+        border-box;
+
+    padding:
+        13px 15px 13px 45px;
+
+    border:
+        1px solid #d5dce3;
+
+    border-radius:
+        10px;
+
+    background:
+        #f9fbfd;
+
+    color:
+        #333;
+
+    font-size:
+        15px;
+
+    transition:
+        all 0.25s ease;
+}
+
+
+.form-group input:hover {
+
+    border-color:
+        #aeb9c4;
+
+    background:
+        white;
+}
+
+
+.form-group input:focus {
+
+    outline:
+        none;
+
+    background:
+        white;
+
+    border-color:
+        #007bff;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(0,123,255,0.10);
+
+    transform:
+        translateY(-1px);
+}
+
+
+.form-group input:focus + .input-focus {
+
+    transform:
+        scaleX(1);
+}
+
+
+/* =====================================================
+   INPUT FOCUS LINE
+===================================================== */
+
+.input-focus {
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    bottom:
+        0;
+
+    width:
+        100%;
+
+    height:
+        2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #007bff,
+            #00b4d8
+        );
+
+    border-radius:
+        10px;
+
+    transform:
+        scaleX(0);
+
+    transform-origin:
+        center;
+
+    transition:
+        transform 0.3s ease;
+
+    pointer-events:
+        none;
+}
+
+
+/* =====================================================
+   LOGIN BUTTON
+===================================================== */
+
+.login-button {
+
+    width:
+        100%;
+
+    padding:
+        14px;
+
+    border:
+        none;
+
+    border-radius:
+        10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #007bff,
+            #00a8e8
+        );
+
+    color:
+        white;
+
+    font-size:
+        16px;
+
+    font-weight:
+        700;
+
+    cursor:
+        pointer;
+
+    margin-top:
+        5px;
+
+    box-shadow:
+        0 8px 20px
+        rgba(0,123,255,0.25);
+
+    transition:
+        all 0.3s ease;
+}
+
+
+.login-button:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 12px 28px
+        rgba(0,123,255,0.32);
+
+    background:
+        linear-gradient(
+            135deg,
+            #0069d9,
+            #0096d6
+        );
+}
+
+
+.login-button:active {
+
+    transform:
+        translateY(0);
+
+    box-shadow:
+        0 5px 12px
+        rgba(0,123,255,0.20);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.login-footer {
+
+    text-align:
+        center;
+
+    margin-top:
+        25px;
+
+    padding-top:
+        20px;
+
+    border-top:
+        1px solid #edf0f2;
+
+    color:
+        #8a969f;
+
+    font-size:
+        12px;
+}
+
+
+.login-footer span {
+
+    color:
+        #007bff;
+
+    font-weight:
+        600;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes pageFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes loginSlide {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(40px)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+@keyframes logoFloat {
+
+    0% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-7px);
+    }
+
+    100% {
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+@keyframes floatingCircle {
+
+    0% {
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+        transform:
+            translate(20px, 25px);
+    }
+
+    100% {
+        transform:
+            translate(0, 0);
+    }
+
+}
+
+
+@keyframes errorShake {
+
+    0% {
+        transform:
+            translateX(0);
+    }
+
+    25% {
+        transform:
+            translateX(-5px);
+    }
+
+    50% {
+        transform:
+            translateX(5px);
+    }
+
+    75% {
+        transform:
+            translateX(-3px);
+    }
+
+    100% {
+        transform:
+            translateX(0);
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .login-page {
+
+        padding:
+            25px 15px;
+    }
+
+
+    .login-container {
+
+        width:
+            100%;
+
+        max-width:
+            430px;
+
+        box-sizing:
+            border-box;
+
+        padding:
+            30px 22px;
+
+        border-radius:
+            20px;
+    }
+
+
+    .hospital-logo {
+
+        width:
+            72px;
+
+        height:
+            72px;
+
+        font-size:
+            35px;
+    }
+
+
+    .login-container h1 {
+
+        font-size:
+            22px;
+    }
+
+
+    .login-container h2 {
+
+        font-size:
+            19px;
+    }
+
+}
+
+</style>
+
+
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
+
+<div class="login-page">
+
+
+    <div class="login-container">
+
+
+        <!-- Hospital Logo -->
+
+        <div class="hospital-logo">
+
+            🏥
+
+        </div>
+
+
+        <!-- Heading -->
+
+        <h1>
+            Hospital Management System
+        </h1>
+
+
+        <h2>
+            Welcome Back
+        </h2>
+
+
+        <p class="login-subtitle">
+
+            Sign in to access your hospital dashboard
+
+        </p>
+
+
+        <!-- Error Message -->
+
+        {% if form.errors %}
+
+            <div class="error-message">
+
+                ❌
+
+                <span>
+                    Username or password is incorrect.
+                </span>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Login Form -->
+
+        <form
+            method="POST"
+            class="login-form"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- Username -->
+
+            <div class="form-group">
+
+                <label for="username">
+
+                    Username
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        👤
+                    </span>
+
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                        autofocus
+                    >
+
+
+                    <span class="input-focus"></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="password">
+
+                    Password
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        🔒
+                    </span>
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+
+                    <span class="input-focus"></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Login Button -->
+
+            <button
+                type="submit"
+                class="login-button"
+            >
+
+                🔐 Login
+
+            </button>
+
+
+        </form>
+
+
+        <!-- Footer -->
+
+        <div class="login-footer">
+
+            <span>🏥 Hospital Management System</span>
+
+            <br>
+
+            Secure healthcare management portal
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}

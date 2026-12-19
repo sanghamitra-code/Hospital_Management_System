@@ -1,0 +1,719 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Hospital Management System
+        {% endblock %}
+    </title>
+
+
+    <style>
+
+        /* =========================================
+           GLOBAL
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef6ff 0%,
+                    #f8fbff 50%,
+                    #eef9f7 100%
+                );
+
+            color: #1f2937;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+
+            width: 100%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0066ff,
+                    #008cff
+                );
+
+            padding: 14px 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            box-shadow:
+                0 4px 20px rgba(0, 102, 255, 0.25);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            animation: navbarSlide 0.6s ease;
+        }
+
+
+        @keyframes navbarSlide {
+
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =========================================
+           LOGO
+        ========================================= */
+
+        .logo {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 21px;
+
+            font-weight: bold;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            white-space: nowrap;
+
+            transition: 0.3s;
+        }
+
+
+        .logo:hover {
+
+            transform: scale(1.03);
+
+        }
+
+
+        .logo-icon {
+
+            font-size: 27px;
+
+            animation: heartbeat 2s infinite;
+
+        }
+
+
+        @keyframes heartbeat {
+
+            0% {
+                transform: scale(1);
+            }
+
+            10% {
+                transform: scale(1.08);
+            }
+
+            20% {
+                transform: scale(1);
+            }
+
+            30% {
+                transform: scale(1.08);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* =========================================
+           NAVIGATION LINKS
+        ========================================= */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 14px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            transition:
+                background 0.3s,
+                transform 0.3s;
+        }
+
+
+        .nav-links a:hover {
+
+            background-color:
+                rgba(255, 255, 255, 0.18);
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =========================================
+           USER SECTION
+        ========================================= */
+
+        .user-section {
+
+            margin-left: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+
+        .user-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: white;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            padding: 8px 12px;
+
+            border-radius: 20px;
+        }
+
+
+        .user-icon {
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #007bff;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           LOGOUT
+        ========================================= */
+
+        .logout-form {
+
+            margin: 0;
+
+        }
+
+
+        .logout-button {
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4d5a,
+                    #dc3545
+                );
+
+            color: white;
+
+            padding: 10px 16px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+        }
+
+
+        .logout-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 6px 15px rgba(220, 53, 69, 0.35);
+
+        }
+
+
+        /* =========================================
+           MAIN CONTAINER
+        ========================================= */
+
+        .container {
+
+            width: 100%;
+
+            min-height:
+                calc(100vh - 70px);
+
+            animation:
+                pageFade 0.6s ease;
+        }
+
+
+        @keyframes pageFade {
+
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================================
+           MESSAGE
+        ========================================= */
+
+        .message {
+
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: 20px auto;
+
+            padding: 14px 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #d4edda,
+                    #e8f8ed
+                );
+
+            color: #155724;
+
+            border:
+                1px solid #b9dfc3;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 4px 12px rgba(21, 87, 36, 0.08);
+
+            animation:
+                messageSlide 0.5s ease;
+        }
+
+
+        @keyframes messageSlide {
+
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            margin-top: 30px;
+        }
+
+
+        /* =========================================
+           SCROLLBAR
+        ========================================= */
+
+        ::-webkit-scrollbar {
+
+            width: 8px;
+
+        }
+
+
+        ::-webkit-scrollbar-track {
+
+            background: #eef2f7;
+
+        }
+
+
+        ::-webkit-scrollbar-thumb {
+
+            background: #9bb8d8;
+
+            border-radius: 10px;
+
+        }
+
+
+        ::-webkit-scrollbar-thumb:hover {
+
+            background: #6d91b8;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .navbar {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                padding: 14px 15px;
+
+            }
+
+
+            .logo {
+
+                width: 100%;
+
+                justify-content: center;
+
+            }
+
+
+            .nav-links {
+
+                justify-content: center;
+
+                flex-wrap: wrap;
+
+            }
+
+
+            .user-section {
+
+                margin-left: 0;
+
+                justify-content: center;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+
+                gap: 12px;
+
+            }
+
+
+            .nav-links a {
+
+                padding: 8px 10px;
+
+                font-size: 13px;
+
+            }
+
+
+            .user-info {
+
+                font-size: 12px;
+
+            }
+
+
+            .logout-button {
+
+                padding: 8px 12px;
+
+                font-size: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <nav class="navbar">
+
+
+        <!-- Logo -->
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="logo"
+        >
+
+            <span class="logo-icon">
+                🏥
+            </span>
+
+            <span>
+                Hospital Management
+            </span>
+
+        </a>
+
+
+        <!-- Navigation -->
+
+        <div class="nav-links">
+
+
+            <a href="{% url 'dashboard' %}">
+                🏠 Dashboard
+            </a>
+
+
+            <a href="{% url 'patient_list' %}">
+                👤 Patients
+            </a>
+
+
+            <a href="{% url 'doctor_list' %}">
+                👨‍⚕️ Doctors
+            </a>
+
+
+            <a href="{% url 'appointment_list' %}">
+                📅 Appointments
+            </a>
+
+
+        </div>
+
+
+        <!-- User -->
+
+        {% if user.is_authenticated %}
+
+            <div class="user-section">
+
+
+                <div class="user-info">
+
+                    <div class="user-icon">
+                        👤
+                    </div>
+
+                    {{ user.username }}
+
+                </div>
+
+
+                <form
+                    method="POST"
+                    action="{% url 'logout' %}"
+                    class="logout-form"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="logout-button"
+                    >
+
+                        Logout
+
+                    </button>
+
+                </form>
+
+
+            </div>
+
+        {% endif %}
+
+
+    </nav>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="container">
+
+
+        <!-- Django Messages -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+
+                    {% if message.tags == "success" %}
+
+                        ✅
+
+                    {% elif message.tags == "error" %}
+
+                        ❌
+
+                    {% else %}
+
+                        ℹ️
+
+                    {% endif %}
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- Page Content -->
+
+        {% block content %}
+
+        {% endblock %}
+
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        🏥 Hospital Management System
+
+        <br>
+
+        <span>
+            Efficient • Secure • Reliable
+        </span>
+
+    </footer>
+
+
+</body>
+
+</html>

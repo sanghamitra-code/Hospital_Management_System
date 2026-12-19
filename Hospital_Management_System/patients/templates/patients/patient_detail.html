@@ -1,0 +1,942 @@
+{% extends "base.html" %}
+
+{% block title %}
+Patient Details | Hospital Management System
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =====================================================
+       PATIENT DETAIL PAGE
+    ===================================================== */
+
+    .patient-detail-page {
+
+        max-width: 1100px;
+
+        margin: 40px auto;
+
+        padding: 20px;
+    }
+
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+
+    .detail-header {
+
+        background:
+            linear-gradient(
+                135deg,
+                #007bff,
+                #00a8ff
+            );
+
+        color: white;
+
+        padding: 30px;
+
+        border-radius: 18px;
+
+        margin-bottom: 25px;
+
+        box-shadow:
+            0 10px 30px
+            rgba(0, 123, 255, 0.22);
+    }
+
+
+    .detail-header h1 {
+
+        margin: 0 0 8px;
+
+        font-size: 30px;
+    }
+
+
+    .detail-header p {
+
+        margin: 0;
+
+        opacity: 0.9;
+    }
+
+
+    /* =====================================================
+       PATIENT INFORMATION GRID
+    ===================================================== */
+
+    .detail-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1.5fr;
+
+        gap: 25px;
+    }
+
+
+    /* =====================================================
+       PROFILE CARD
+    ===================================================== */
+
+    .profile-card {
+
+        background: white;
+
+        padding: 30px;
+
+        border-radius: 18px;
+
+        box-shadow:
+            0 5px 20px
+            rgba(0, 0, 0, 0.08);
+
+        border:
+            1px solid #edf2f7;
+
+        text-align: center;
+    }
+
+
+    .profile-avatar {
+
+        width: 90px;
+
+        height: 90px;
+
+        margin: 0 auto 15px;
+
+        border-radius: 50%;
+
+        background:
+            linear-gradient(
+                135deg,
+                #007bff,
+                #00b4db
+            );
+
+        color: white;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 38px;
+
+        font-weight: bold;
+    }
+
+
+    .profile-card h2 {
+
+        margin: 0;
+
+        color: #222;
+
+        font-size: 24px;
+    }
+
+
+    .patient-id {
+
+        margin-top: 6px;
+
+        color: #888;
+
+        font-size: 14px;
+    }
+
+
+    /* =====================================================
+       INFORMATION CARD
+    ===================================================== */
+
+    .info-card {
+
+        background: white;
+
+        padding: 28px;
+
+        border-radius: 18px;
+
+        box-shadow:
+            0 5px 20px
+            rgba(0, 0, 0, 0.08);
+
+        border:
+            1px solid #edf2f7;
+    }
+
+
+    .info-card h2 {
+
+        margin: 0 0 22px;
+
+        color: #222;
+
+        font-size: 21px;
+
+        border-bottom:
+            1px solid #eee;
+
+        padding-bottom: 15px;
+    }
+
+
+    .info-row {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        gap: 20px;
+
+        padding: 14px 0;
+
+        border-bottom:
+            1px solid #f0f0f0;
+    }
+
+
+    .info-row:last-child {
+
+        border-bottom: none;
+    }
+
+
+    .info-label {
+
+        color: #888;
+
+        font-weight: 600;
+    }
+
+
+    .info-value {
+
+        color: #333;
+
+        font-weight: 600;
+
+        text-align: right;
+
+        max-width: 60%;
+
+        word-break: break-word;
+    }
+
+
+    /* =====================================================
+       BLOOD GROUP
+    ===================================================== */
+
+    .blood-group {
+
+        display: inline-block;
+
+        background: #fff0f1;
+
+        color: #dc3545;
+
+        padding: 5px 12px;
+
+        border-radius: 20px;
+
+        font-size: 13px;
+
+        font-weight: bold;
+    }
+
+
+    /* =====================================================
+       ACTION BUTTONS
+    ===================================================== */
+
+    .detail-actions {
+
+        display: flex;
+
+        gap: 12px;
+
+        margin-top: 25px;
+    }
+
+
+    .detail-actions a {
+
+        flex: 1;
+
+        text-align: center;
+
+        text-decoration: none;
+
+        padding: 12px;
+
+        border-radius: 9px;
+
+        font-weight: bold;
+
+        transition: 0.3s;
+    }
+
+
+    .back-button {
+
+        background: #f1f5f9;
+
+        color: #475569;
+    }
+
+
+    .back-button:hover {
+
+        background: #e2e8f0;
+
+        transform: translateY(-2px);
+    }
+
+
+    .edit-button {
+
+        background: #007bff;
+
+        color: white;
+    }
+
+
+    .edit-button:hover {
+
+        background: #0056b3;
+
+        transform: translateY(-2px);
+    }
+
+
+    /* =====================================================
+       APPOINTMENT HISTORY
+    ===================================================== */
+
+    .appointment-history {
+
+        margin-top: 25px;
+
+        background: white;
+
+        padding: 28px;
+
+        border-radius: 18px;
+
+        box-shadow:
+            0 5px 20px
+            rgba(0, 0, 0, 0.08);
+
+        border:
+            1px solid #edf2f7;
+    }
+
+
+    .history-header {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 20px;
+    }
+
+
+    .history-header h2 {
+
+        margin: 0;
+
+        color: #222;
+
+        font-size: 21px;
+    }
+
+
+    .history-count {
+
+        background: #e8f3ff;
+
+        color: #007bff;
+
+        padding: 7px 13px;
+
+        border-radius: 20px;
+
+        font-size: 13px;
+
+        font-weight: bold;
+    }
+
+
+    /* =====================================================
+       APPOINTMENT TABLE
+    ===================================================== */
+
+    .appointment-table {
+
+        overflow-x: auto;
+    }
+
+
+    .table-header,
+    .table-row {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr
+            1fr
+            1.4fr
+            1.5fr
+            1.1fr;
+
+        gap: 15px;
+
+        align-items: center;
+
+        min-width: 750px;
+    }
+
+
+    .table-header {
+
+        background: #f1f5f9;
+
+        padding: 13px 15px;
+
+        border-radius: 8px;
+
+        color: #64748b;
+
+        font-size: 13px;
+
+        font-weight: bold;
+    }
+
+
+    .table-row {
+
+        padding: 16px 15px;
+
+        border-bottom:
+            1px solid #eef2f7;
+
+        color: #334155;
+
+        font-size: 13px;
+
+        transition: 0.2s;
+    }
+
+
+    .table-row:hover {
+
+        background: #f8fbff;
+    }
+
+
+    .table-row:last-child {
+
+        border-bottom: none;
+    }
+
+
+    /* =====================================================
+       STATUS
+    ===================================================== */
+
+    .status {
+
+        display: inline-block;
+
+        padding: 6px 10px;
+
+        border-radius: 15px;
+
+        font-size: 11px;
+
+        font-weight: bold;
+
+        white-space: nowrap;
+    }
+
+
+    .status.scheduled {
+
+        background: #e0f2fe;
+
+        color: #0369a1;
+    }
+
+
+    .status.completed {
+
+        background: #dcfce7;
+
+        color: #15803d;
+    }
+
+
+    .status.cancelled {
+
+        background: #fee2e2;
+
+        color: #dc2626;
+    }
+
+
+    /* =====================================================
+       NO APPOINTMENTS
+    ===================================================== */
+
+    .no-appointments {
+
+        text-align: center;
+
+        padding: 45px 20px;
+
+        color: #94a3b8;
+    }
+
+
+    .no-appointments-icon {
+
+        font-size: 45px;
+
+        margin-bottom: 10px;
+    }
+
+
+    .no-appointments h3 {
+
+        color: #334155;
+
+        margin-bottom: 5px;
+    }
+
+
+    .no-appointments p {
+
+        margin: 0;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 800px) {
+
+        .detail-grid {
+
+            grid-template-columns: 1fr;
+        }
+
+
+        .detail-header h1 {
+
+            font-size: 25px;
+        }
+
+    }
+
+
+    @media (max-width: 500px) {
+
+        .patient-detail-page {
+
+            margin: 20px auto;
+
+            padding: 15px;
+        }
+
+
+        .info-row {
+
+            flex-direction: column;
+
+            gap: 5px;
+        }
+
+
+        .info-value {
+
+            text-align: left;
+
+            max-width: 100%;
+        }
+
+
+        .detail-actions {
+
+            flex-direction: column;
+        }
+
+
+        .history-header {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            gap: 10px;
+        }
+
+    }
+
+</style>
+
+
+<div class="patient-detail-page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <div class="detail-header">
+
+        <h1>
+            👤 Patient Details
+        </h1>
+
+        <p>
+            View complete information and appointment history.
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         PATIENT INFORMATION
+    ================================================== -->
+
+    <div class="detail-grid">
+
+
+        <!-- PROFILE -->
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">
+
+                {{ patient.first_name|first|upper }}
+
+            </div>
+
+
+            <h2>
+
+                {{ patient.first_name }}
+                {{ patient.last_name }}
+
+            </h2>
+
+
+            <div class="patient-id">
+
+                Patient ID: #{{ patient.id }}
+
+            </div>
+
+
+            <div class="detail-actions">
+
+                <a
+                    href="{% url 'patient_list' %}"
+                    class="back-button"
+                >
+                    ← Back
+                </a>
+
+
+                <a
+                    href="{% url 'edit_patient' patient.id %}"
+                    class="edit-button"
+                >
+                    ✏️ Edit
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="info-card">
+
+            <h2>
+                📋 Personal & Contact Information
+            </h2>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    👤 Full Name
+                </span>
+
+                <span class="info-value">
+
+                    {{ patient.first_name }}
+                    {{ patient.last_name }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    📞 Phone
+                </span>
+
+                <span class="info-value">
+
+                    {{ patient.phone }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    ✉️ Email
+                </span>
+
+                <span class="info-value">
+
+                    {{ patient.email|default:"Not provided" }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    👤 Gender
+                </span>
+
+                <span class="info-value">
+
+                    {{ patient.gender }}
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    🩸 Blood Group
+                </span>
+
+                <span class="info-value">
+
+                    <span class="blood-group">
+
+                        {{ patient.blood_group }}
+
+                    </span>
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    🏠 Address
+                </span>
+
+                <span class="info-value">
+
+                    {{ patient.address|default:"Not provided" }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         APPOINTMENT HISTORY
+    ================================================== -->
+
+    <div class="appointment-history">
+
+
+        <div class="history-header">
+
+            <h2>
+                📅 Appointment History
+            </h2>
+
+
+            <span class="history-count">
+
+                {{ appointments|length }}
+
+                Appointment{{ appointments|length|pluralize }}
+
+            </span>
+
+        </div>
+
+
+        {% if appointments %}
+
+
+            <div class="appointment-table">
+
+
+                <!-- Table Header -->
+
+                <div class="table-header">
+
+                    <div>
+                        Date
+                    </div>
+
+                    <div>
+                        Time
+                    </div>
+
+                    <div>
+                        Doctor
+                    </div>
+
+                    <div>
+                        Reason
+                    </div>
+
+                    <div>
+                        Status
+                    </div>
+
+                </div>
+
+
+                <!-- Appointment Rows -->
+
+                {% for appointment in appointments %}
+
+
+                    <div class="table-row">
+
+
+                        <div>
+                            {{ appointment.appointment_date }}
+                        </div>
+
+
+                        <div>
+                            ⏰ {{ appointment.appointment_time }}
+                        </div>
+
+
+                        <div>
+                            👨‍⚕️ Dr. {{ appointment.doctor.name }}
+                        </div>
+
+
+                        <div>
+                            {{ appointment.reason }}
+                        </div>
+
+
+                        <div>
+
+
+                            {% if appointment.status == "Scheduled" %}
+
+                                <span class="status scheduled">
+                                    🕐 Scheduled
+                                </span>
+
+
+                            {% elif appointment.status == "Completed" %}
+
+                                <span class="status completed">
+                                    ✅ Completed
+                                </span>
+
+
+                            {% elif appointment.status == "Cancelled" %}
+
+                                <span class="status cancelled">
+                                    ❌ Cancelled
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="no-appointments">
+
+
+                <div class="no-appointments-icon">
+                    📅
+                </div>
+
+
+                <h3>
+                    No Appointment History
+                </h3>
+
+
+                <p>
+                    This patient does not have any appointments yet.
+                </p>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}
